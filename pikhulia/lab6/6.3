@@ -1,0 +1,48 @@
+#include <stdio.h>
+int main () {
+    int n;
+    
+    do {
+        printf("впишіть розмір вибірки (ціле число від 7 до 12): ");
+        scanf("%d", &n);
+        if (n < 7 || n > 12) {
+            printf("невірне число\n");
+        }
+    }
+    
+    while (n < 7 || n > 12);
+    
+    double num;
+    double sum = 0.0;
+    double min = 0.0;
+    double max = 0.0;
+    
+    for (int i = 0; i < n; i++) {
+        printf("введіть дійсне число #%d: ", i + 1);
+        scanf("%lf", &num);
+        
+        if (i == 0) {
+            min = num;
+            max = num;
+        }
+        else {
+            if (num < min) {
+                min = num;
+            }
+            if (num > max) {
+                max = num;
+            }
+        }
+        sum += num;
+    }
+    
+    double aver = sum / n;
+    
+    printf("\n результати:\n");
+    printf("сума: %.2f\n", sum);
+    printf("сер. арифметичне: %.2f\n", aver);
+    printf("мінімум: %.2f\n", min);
+    printf("максимум: %.2f\n", max);
+    
+    return 0;
+}

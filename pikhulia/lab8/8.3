@@ -1,0 +1,22 @@
+#include <stdio.h>
+int* get_elem_2d(int mat[12][12], int row, int col) {
+    if (row < 0 || row >= 12 || col < 0 || col >= 12) {
+        return NULL;
+    }
+    return &mat[row][col];
+}
+int main() {
+    int mat[12][12] = {0};
+    mat[2][5] = 88;
+    
+    int *p1 = get_elem_2d(mat, 2, 5);
+    if (p1 != NULL) {
+        printf("mat[2][5]: значення = %d\nадреса: %p\n", *p1, (void*)p1);
+    }
+    
+    int *p2 = get_elem_2d(mat, 12, 1);
+    if (p2 == NULL) {
+        printf("mat[12][1]: елемент відсутній\n");
+    }
+    return 0;
+}
